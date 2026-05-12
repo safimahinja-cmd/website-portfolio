@@ -16,6 +16,8 @@
       <nav class="nav">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
+        <a href="#music">Music</a>
+        <a href="#animation">Animation</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
@@ -63,6 +65,29 @@
         </div>
       </section>
 
+      <section id="music" class="card">
+        <h2>Favorite Song</h2>
+        <p>One of my favorite songs is "Viva La Vida" by Coldplay.</p>
+        <div class="video-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/dvgZkm1xWPE"
+            title="Coldplay - Viva La Vida (Official Video)"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <section id="animation" class="card">
+        <h2>JavaScript Animation</h2>
+        <p>Click the button to animate the ball across the stage.</p>
+        <div class="stage" aria-label="Animation stage">
+          <div id="animatedBall" class="ball"></div>
+        </div>
+        <button id="playAnimation" class="animate-btn" type="button">Play Animation</button>
+      </section>
+
       <section id="contact" class="card">
         <h2>Contact</h2>
         <ul>
@@ -78,6 +103,32 @@
 
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      const ball = document.getElementById("animatedBall");
+      const playBtn = document.getElementById("playAnimation");
+      let current = 0;
+      let frameId = null;
+
+      function animateBall() {
+        if (frameId) {
+          cancelAnimationFrame(frameId);
+        }
+
+        current = 0;
+
+        function step() {
+          current += 2;
+          ball.style.left = current + "px";
+
+          if (current < 280) {
+            frameId = requestAnimationFrame(step);
+          }
+        }
+
+        frameId = requestAnimationFrame(step);
+      }
+
+      playBtn.addEventListener("click", animateBall);
     </script>
   </body>
 </html>
