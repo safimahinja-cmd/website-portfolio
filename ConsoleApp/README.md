@@ -8,6 +8,6 @@ Simple C# console app that demonstrates:
 ## Run locally
 
 ```bash
-cd /tmp/workspace/safimahinja-cmd/website-portfolio/ConsoleApp
+cd ConsoleApp
 dotnet run
 ```
